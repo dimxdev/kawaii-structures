@@ -1,6 +1,10 @@
-import { Link } from "@tanstack/react-router";
-
 export function SiteFooter() {
+  const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const el = document.querySelector(href);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <footer className="border-t border-border/60 mt-24">
       <div className="mx-auto max-w-7xl px-6 md:px-10 py-12 grid gap-8 md:grid-cols-3">
@@ -17,10 +21,10 @@ export function SiteFooter() {
         <div className="text-sm">
           <p className="font-medium mb-3">Navigasi</p>
           <ul className="space-y-2 text-muted-foreground">
-            <li><Link to="/about" className="story-link">Tentang</Link></li>
-            <li><Link to="/projects" className="story-link">Proyek</Link></li>
-            <li><Link to="/process" className="story-link">Proses</Link></li>
-            <li><Link to="/contact" className="story-link">Kontak</Link></li>
+            <li><a href="#tentang" onClick={(e) => handleNav(e, "#tentang")} className="story-link">Tentang</a></li>
+            <li><a href="#proyek" onClick={(e) => handleNav(e, "#proyek")} className="story-link">Proyek</a></li>
+            <li><a href="#proses" onClick={(e) => handleNav(e, "#proses")} className="story-link">Proses</a></li>
+            <li><a href="#kontak" onClick={(e) => handleNav(e, "#kontak")} className="story-link">Kontak</a></li>
           </ul>
         </div>
         <div className="text-sm">

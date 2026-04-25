@@ -1,13 +1,13 @@
-import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Moon, Sun, Menu, X } from "lucide-react";
 
 const navItems = [
-  { to: "/" as const, label: "Beranda" },
-  { to: "/about" as const, label: "Tentang" },
-  { to: "/projects" as const, label: "Proyek" },
-  { to: "/process" as const, label: "Proses" },
-  { to: "/contact" as const, label: "Kontak" },
+  { href: "#beranda", label: "Beranda" },
+  { href: "#tentang", label: "Tentang" },
+  { href: "#proyek", label: "Proyek" },
+  { href: "#proses", label: "Proses" },
+  { href: "#keahlian", label: "Keahlian" },
+  { href: "#kontak", label: "Kontak" },
 ];
 
 export function SiteHeader() {
@@ -18,27 +18,33 @@ export function SiteHeader() {
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
 
+  const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setOpen(false);
+    const el = document.querySelector(href);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:px-10">
-        <Link to="/" className="flex items-center gap-2 group">
+        <a href="#beranda" onClick={(e) => handleNav(e, "#beranda")} className="flex items-center gap-2 group">
           <span className="h-2 w-2 rounded-full sakura-dot transition-transform duration-500 group-hover:scale-150" />
           <span className="font-display text-lg font-semibold tracking-tight">
             Rifaldy <span className="text-muted-foreground font-normal">/ atelier</span>
           </span>
-        </Link>
+        </a>
 
         <nav className="hidden md:flex items-center gap-8">
           {navItems.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={(e) => handleNav(e, item.href)}
               className="text-sm text-muted-foreground hover:text-foreground transition-colors story-link"
-              activeProps={{ className: "text-foreground" }}
-              activeOptions={{ exact: item.to === "/" }}
             >
               {item.label}
-            </Link>
+            </a>
           ))}
         </nav>
 
@@ -64,16 +70,14 @@ export function SiteHeader() {
         <nav className="md:hidden border-t border-border/60 bg-background animate-fade-up">
           <div className="flex flex-col px-6 py-4 gap-3">
             {navItems.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={() => setOpen(false)}
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => handleNav(e, item.href)}
                 className="text-sm text-muted-foreground hover:text-foreground"
-                activeProps={{ className: "text-foreground" }}
-                activeOptions={{ exact: item.to === "/" }}
               >
                 {item.label}
-              </Link>
+              </a>
             ))}
           </div>
         </nav>
