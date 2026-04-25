@@ -3,11 +3,11 @@ import { useEffect, useState } from "react";
 import { Moon, Sun, Menu, X } from "lucide-react";
 
 const navItems = [
-  { to: "/" as const, label: "Home" },
-  { to: "/about" as const, label: "About" },
-  { to: "/projects" as const, label: "Projects" },
-  { to: "/process" as const, label: "Process" },
-  { to: "/contact" as const, label: "Contact" },
+  { to: "/" as const, label: "Beranda" },
+  { to: "/about" as const, label: "Tentang" },
+  { to: "/projects" as const, label: "Proyek" },
+  { to: "/process" as const, label: "Proses" },
+  { to: "/contact" as const, label: "Kontak" },
 ];
 
 export function SiteHeader() {
@@ -24,7 +24,7 @@ export function SiteHeader() {
         <Link to="/" className="flex items-center gap-2 group">
           <span className="h-2 w-2 rounded-full sakura-dot transition-transform duration-500 group-hover:scale-150" />
           <span className="font-display text-lg font-semibold tracking-tight">
-            Aiko <span className="text-muted-foreground font-normal">/ atelier</span>
+            Rifaldy <span className="text-muted-foreground font-normal">/ atelier</span>
           </span>
         </Link>
 
@@ -45,7 +45,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setDark((d) => !d)}
-            aria-label="Toggle theme"
+            aria-label="Ganti tema"
             className="flex h-9 w-9 items-center justify-center rounded-full border border-border/60 hover:bg-muted transition-colors"
           >
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}

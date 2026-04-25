@@ -4,10 +4,10 @@ import { Lightbulb, PencilLine, Box, Sparkles } from "lucide-react";
 export const Route = createFileRoute("/process")({
   head: () => ({
     meta: [
-      { title: "Process — Aiko Tanaka" },
-      { name: "description", content: "Design process: idea, sketch, model, render. Skills and tools." },
-      { property: "og:title", content: "Design Process — Aiko Tanaka" },
-      { property: "og:description", content: "From idea to render — how I work." },
+      { title: "Proses — Rifaldy Tsaqif" },
+      { name: "description", content: "Proses desain: ide, sketsa, model, render. Keahlian dan perangkat." },
+      { property: "og:title", content: "Proses Desain — Rifaldy Tsaqif" },
+      { property: "og:description", content: "Dari ide hingga render — bagaimana saya bekerja." },
     ],
   }),
   component: ProcessPage,
@@ -16,26 +16,26 @@ export const Route = createFileRoute("/process")({
 const steps = [
   {
     n: "01",
-    title: "Idea",
-    body: "Walk the site. Notice the weather, the trees, the way people already move. Write before drawing.",
+    title: "Ide",
+    body: "Berjalan menyusuri tapak. Mengamati cuaca, pepohonan, cara orang sudah bergerak. Menulis sebelum menggambar.",
     Icon: Lightbulb,
   },
   {
     n: "02",
-    title: "Sketch",
-    body: "Ink and pencil studies on cream paper. The drawing thinks faster than the computer ever will.",
+    title: "Sketsa",
+    body: "Studi tinta dan pensil di atas kertas krem. Gambar berpikir lebih cepat daripada komputer manapun.",
     Icon: PencilLine,
   },
   {
     n: "03",
-    title: "3D Model",
-    body: "SketchUp and Rhino for massing, then Revit for resolution. Light is modelled at every scale.",
+    title: "Model 3D",
+    body: "SketchUp dan Rhino untuk massa, lalu Revit untuk detail. Cahaya dimodelkan di setiap skala.",
     Icon: Box,
   },
   {
     n: "04",
-    title: "Final Render",
-    body: "Lumion or V-Ray for the photoreal pass — finished by hand in Photoshop and Procreate.",
+    title: "Render Akhir",
+    body: "Lumion atau V-Ray untuk pass fotorealistis — diselesaikan dengan tangan di Photoshop dan Procreate.",
     Icon: Sparkles,
   },
 ];
@@ -48,11 +48,11 @@ const skills = [
 function ProcessPage() {
   return (
     <div className="mx-auto max-w-7xl px-6 md:px-10 py-20 md:py-28">
-      <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-4">Method</p>
-      <h1 className="font-display text-5xl md:text-6xl font-semibold mb-4">Design process</h1>
+      <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-4">Metode</p>
+      <h1 className="font-display text-5xl md:text-6xl font-semibold mb-4">Proses desain</h1>
       <p className="text-muted-foreground max-w-xl mb-16">
-        Four quiet steps. They overlap, repeat and contradict each other — but
-        the order is roughly true.
+        Empat langkah yang tenang. Mereka saling tumpang tindih, berulang, dan
+        kadang bertentangan — tetapi urutannya kurang lebih benar.
       </p>
 
       <div className="relative grid gap-8 md:grid-cols-4">
@@ -76,8 +76,8 @@ function ProcessPage() {
       </div>
 
       <section className="mt-28">
-        <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-4">Toolkit</p>
-        <h2 className="font-display text-3xl md:text-4xl font-semibold mb-10">Skills & tools</h2>
+        <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-4">Perangkat</p>
+        <h2 className="font-display text-3xl md:text-4xl font-semibold mb-10">Keahlian & perangkat</h2>
         <div className="flex flex-wrap gap-3">
           {skills.map((s) => (
             <span

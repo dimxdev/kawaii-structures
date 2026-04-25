@@ -11,23 +11,23 @@ export const Route = createFileRoute("/projects/$slug")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.project.name} — Aiko Tanaka` },
+          { title: `${loaderData.project.name} — Rifaldy Tsaqif` },
           { name: "description", content: loaderData.project.description },
-          { property: "og:title", content: `${loaderData.project.name} — Aiko Tanaka` },
+          { property: "og:title", content: `${loaderData.project.name} — Rifaldy Tsaqif` },
           { property: "og:description", content: loaderData.project.description },
           { property: "og:image", content: loaderData.project.thumb },
         ]
-      : [{ title: "Project — Aiko Tanaka" }],
+      : [{ title: "Proyek — Rifaldy Tsaqif" }],
   }),
   notFoundComponent: () => (
     <div className="mx-auto max-w-3xl px-6 py-32 text-center">
-      <h1 className="font-display text-4xl mb-4">Project not found</h1>
-      <Link to="/projects" className="story-link">← Back to projects</Link>
+      <h1 className="font-display text-4xl mb-4">Proyek tidak ditemukan</h1>
+      <Link to="/projects" className="story-link">← Kembali ke proyek</Link>
     </div>
   ),
   errorComponent: ({ error }) => (
     <div className="mx-auto max-w-3xl px-6 py-32 text-center">
-      <h1 className="font-display text-3xl mb-4">Something went wrong</h1>
+      <h1 className="font-display text-3xl mb-4">Terjadi kesalahan</h1>
       <p className="text-muted-foreground">{error.message}</p>
     </div>
   ),
@@ -40,7 +40,7 @@ function ProjectDetail() {
   return (
     <article className="mx-auto max-w-6xl px-6 md:px-10 py-16 md:py-24">
       <Link to="/projects" className="inline-flex items-center gap-2 text-sm text-muted-foreground story-link mb-10">
-        <ArrowLeft className="h-4 w-4" /> All projects
+        <ArrowLeft className="h-4 w-4" /> Semua proyek
       </Link>
 
       <header className="grid gap-8 md:grid-cols-[1fr_auto] items-end mb-12">
@@ -66,11 +66,11 @@ function ProjectDetail() {
 
       <div className="grid gap-12 md:grid-cols-3 my-16">
         <div className="md:col-span-2">
-          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-4">Concept</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-4">Konsep</p>
           <p className="text-lg leading-relaxed text-foreground/90">{project.description}</p>
         </div>
         <aside>
-          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-4">Tools</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-4">Perangkat</p>
           <ul className="flex flex-wrap gap-2">
             {project.tools.map((t) => (
               <li key={t} className="text-xs px-3 py-1 rounded-full border border-border/80">
@@ -86,7 +86,7 @@ function ProjectDetail() {
           <div key={i} className="overflow-hidden rounded-md bg-muted">
             <img
               src={img}
-              alt={`${project.name} — view ${i + 2}`}
+              alt={`${project.name} — tampilan ${i + 2}`}
               loading="lazy"
               width={1280}
               height={960}
